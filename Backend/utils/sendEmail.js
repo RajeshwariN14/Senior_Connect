@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const sendEmail = async (to, subject, html , attachments=[]) => {
+const sendEmail = async (to, subject, html, attachments = []) => {
   const mailOptions = {
     from: process.env.SENDER_EMAIL,
     to,
@@ -26,6 +26,7 @@ const sendEmail = async (to, subject, html , attachments=[]) => {
     console.log(`Email sent to ${to}`);
   } catch (error) {
     console.error('Nodemailer error:', error);
+    throw error;  //added this
   }
 };
 

@@ -66,7 +66,7 @@
 //         return /^(http|https):\/\/[^ "]+$/.test(v);
 //       },
 //       message: props => `${props.value} is not a valid URL!`,
-      
+
 //     },
 
 
@@ -94,13 +94,14 @@ const seniorSchema = new mongoose.Schema({
   name: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    unique: true, 
+    unique: true,
   },
 
   collegeName: {
     type: String,
     required: true,
     trim: true,
+    index: true//aded
   },
 
   branch: {
@@ -124,7 +125,7 @@ const seniorSchema = new mongoose.Schema({
   idCardURL: {
     type: String,
     validate: {
-      validator: function(v) {
+      validator: function (v) {
         return /^(http|https):\/\/[^ "]+$/.test(v);
       },
       message: props => `${props.value} is not a valid URL!`
@@ -132,35 +133,35 @@ const seniorSchema = new mongoose.Schema({
   },
 
   LinkedInUrl: {
-  type: String,
-  validate: {
-    validator: function(v) {
-      return /^https:\/\/(www\.)?linkedin\.com\/in\/[a-zA-Z0-9-_%/?=]+\/?$/.test(v);
-    },
-    message: props => `${props.value} is not a valid LinkedIn URL!`
+    type: String,
+    validate: {
+      validator: function (v) {
+        return /^https:\/\/(www\.)?linkedin\.com\/in\/[a-zA-Z0-9-_%/?=]+\/?$/.test(v);
+      },
+      message: props => `${props.value} is not a valid LinkedIn URL!`
+    }
   }
-}
-,isVerified: {
-  type: Boolean,
-  default: false
-}
-,
+  , isVerified: {
+    type: Boolean,
+    default: false
+  }
+  ,
 
   profilePicture: {
     type: String,
     validate: {
-      validator: function(v) {
+      validator: function (v) {
         return /^(http|https):\/\/[^ "]+$/.test(v);
       },
       message: props => `${props.value} is not a valid URL!`,
-      
+
     },
 
 
-  // isVerified: {
-  //   type: Boolean,
-  //   default: false
-  // }
+    // isVerified: {
+    //   type: Boolean,
+    //   default: false
+    // }
 
   },
 

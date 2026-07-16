@@ -98,13 +98,13 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK' });
 });
 
-// Your original routes in exact same order
+// original routes 
 app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/requests', requestRoutes);
 app.use('/api/pending', PendingRoutes);
 
-// Your original session middleware in exact same place
+//session middleware 
 app.use(session({
   secret: process.env.SESSION_SECRET || 'your-secret-key',
   resave: false,
@@ -116,12 +116,12 @@ app.use(session({
   }
 }));
 
-// Your original duplicate routes in exact same place
+//  duplicate routes 
 app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/requests', requestRoutes);
 
-// Only change: added '0.0.0.0' for Render deployment
+//added '0.0.0.0' for Render deployment
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server is running on port ${PORT}`);
 });

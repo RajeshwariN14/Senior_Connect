@@ -79,10 +79,11 @@ import express from 'express';
 import SessionRequest from '../models/session.js';
 // import createCalendarEvent from '../utils/createCalenderEvent.js';
 import sendEmail from '../utils/sendEmail.js';
+import authenticate from '../middleware/authmiddleware.js';
 
 const router = express.Router();
 
-router.post('/confirm/:id', async (req, res) => {
+router.post('/confirm/:id', authenticate, async (req, res) => {
   const sessionId = req.params.id;
   const { scheduledAt } = req.body;
 
@@ -96,8 +97,16 @@ router.post('/confirm/:id', async (req, res) => {
       console.error(" Session not found.");
       return res.status(404).json({ message: "Session not found" });
     }
+    if (
+      session.senior.name._id.toString() !== req.user.id
+    ) {
+      return res.status(403).json({
+        message: "You are not authorized to confirm this session."
+      });
+    }
 
     console.log(" Session loaded:", session);
+
 
     const startTime = new Date(scheduledAt);
     const endTime = new Date(startTime.getTime() + 60 * 60 * 1000);
@@ -124,17 +133,44 @@ router.post('/confirm/:id', async (req, res) => {
 
     console.log("Session updated in DB");
 
-    await sendEmail(
-      session.student.email,
-      "Your Session is Confirmed",
-      `<h2>Your session is confirmed</h2>
-       <p>Date: ${startTime.toLocaleString('en-IN')}</p>
-       <p>Meet Link: <a href="${meetLink}">${meetLink}</a></p>`
-    );
+    // await sendEmail(
+    //   session.student.email,
+    //   "Your Session is Confirmed",
+    //   `<h2>Your session is confirmed</h2>
+    //    <p>Date: ${startTime.toLocaleString('en-IN')}</p>
+    //    <p>Meet Link: <a href="${meetLink}">${meetLink}</a></p>`
+    // );
 
-    console.log(" Email sent to student");
+    await Promise.all([
+      sendEmail(
+        session.student.email,
+        "Your Session is Confirmed",
+        `
+        <h2>Your mentorship session has been confirmed.</h2>
+        <p><strong>Date:</strong> ${startTime.toLocaleString("en-IN")}</p>
+        <p><strong>Google Meet:</strong>
+          <a href="${meetLink}">${meetLink}</a>
+        </p>
+        `
+      ),
 
-    res.json({
+      sendEmail(
+        session.senior.name.email,
+        "Mentorship Session Confirmed",
+        `
+        <h2>You have confirmed a mentorship session.</h2>
+        <p><strong>Student:</strong> ${session.student.name}</p>
+        <p><strong>Date:</strong> ${startTime.toLocaleString("en-IN")}</p>
+        <p><strong>Google Meet:</strong>
+          <a href="${meetLink}">${meetLink}</a>
+        </p>
+        `
+      )
+    ]);
+
+    console.log(" Email sent to successfully");
+
+    res.json(200)({
       message: "Session confirmed successfully",
       meetLink: meetLink
     });

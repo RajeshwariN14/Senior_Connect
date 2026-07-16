@@ -69,7 +69,8 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: function () {
       return !this.isGoogleUser;
-    }
+    },
+    //select: false //added this
   },
 
   googleId: {
@@ -86,11 +87,11 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   },
-   lastLogin: {
+  lastLogin: {
     type: Date,
     default: Date.now
   }
-},{timestamps: true});
+}, { timestamps: true });
 
 const User = mongoose.model('User', userSchema);
 

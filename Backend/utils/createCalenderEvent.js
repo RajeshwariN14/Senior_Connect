@@ -47,6 +47,7 @@
 // utils/createCalendarEvent.js
 import { google } from 'googleapis';
 import oauth2Client from './googleAuthClient.js';
+import crypto from "crypto";
 
 const calendar = google.calendar({ version: 'v3', auth: oauth2Client });
 
@@ -65,7 +66,8 @@ const createCalendarEvent = async ({ summary, description, startTime, endTime, a
       },
       conferenceData: {
         createRequest: {
-          requestId: Math.random().toString(36).substring(7),
+          // requestId: Math.random().toString(36).substring(7),
+          requestId: crypto.randomUUID(),//added this
           conferenceSolutionKey: {
             type: 'hangoutsMeet',
           },

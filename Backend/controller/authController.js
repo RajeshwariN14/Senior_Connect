@@ -74,7 +74,7 @@
 //     if (!isMatch) {
 //       return res.status(401).json({ message: "Invalid credentials" });
 //     }
-    
+
 //     const token = generateToken(user._id);
 //     // Check if the user is a senior
 // const seniorProfile = await Senior.findOne({ name: user._id });
@@ -90,9 +90,9 @@
 // });
 
 //     // res.status(200).json({ user, token 
-      
+
 //     // });
-   
+
 
 //   } catch (err) {
 //     res.status(500).json({ message: "Login failed", error: err.message });
@@ -342,14 +342,14 @@ export const signup = async (req, res) => {
     const token = generateToken(user._id);
     // res.status(201).json({ user, token });
     res.status(201).json({
-  token,
-  user: {
-    id: user._id,
-    name: user.name,
-    email: user.email,
-    role: 'student' // default role after signup
-  }
-});
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: 'student' // default role after signup
+      }
+    });
 
 
   } catch (err) {
@@ -377,25 +377,25 @@ export const login = async (req, res) => {
     if (!isMatch) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
-    
+
     const token = generateToken(user._id);
     // Check if the user is a senior
-const seniorProfile = await Senior.findOne({ name: user._id });
+    const seniorProfile = await Senior.findOne({ name: user._id });
 
-res.status(200).json({
-  token,
-  user: {
-    id: user._id,
-    name: user.name,
-    email: user.email,
-    role: seniorProfile ? 'senior' : 'student'
-  }
-});
+    res.status(200).json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: seniorProfile ? 'senior' : 'student'
+      }
+    });
 
     // res.status(200).json({ user, token 
-      
+
     // });
-   
+
 
   } catch (err) {
     res.status(500).json({ message: "Login failed", error: err.message });
@@ -448,10 +448,10 @@ export const googleAuth = async (req, res) => {
 
 export const getUserProfile = async (req, res) => {
   try {
-    const userId = req.user.id; 
+    const userId = req.user.id;
     // 1. Get user (student or base info)
     const user = await User.findById(userId).select('-password -__v -googleId -isGoogleUser -createdAt -updatedAt');
-;
+    ;
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     // 2. Check if this user is a senior
@@ -481,7 +481,7 @@ export const getUserProfile = async (req, res) => {
 export const updateUserProfile = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { name, collegeName, linkedInUrl, currentYear, branch , graduatingYear } = req.body;
+    const { name, collegeName, linkedInUrl, currentYear, branch, graduatingYear } = req.body;
 
     // 1. Update the base User document (only name is allowed)
     const updatedUser = await User.findByIdAndUpdate(
@@ -489,7 +489,7 @@ export const updateUserProfile = async (req, res) => {
       { name },
       { new: true, runValidators: true }
     ).select('-password -__v -googleId -isGoogleUser -createdAt -updatedAt');
-;
+    ;
 
     if (!updatedUser) return res.status(404).json({ message: 'User not found' });
 
@@ -506,15 +506,15 @@ export const updateUserProfile = async (req, res) => {
       };
 
       //Handle new profile picture (uploaded file)
-//       if (req.files && req.files.path) {
-//           updateFields.profilePicture = req.file.path; // fallback
-//       if (req.file.path.startsWith('http')) {
-//         updateFields.profilePicture = req.file.path; // cloudinary gives full path
-//       }
-//       if (req.file.secure_url) {
-//       updateFields.profilePicture = req.file.secure_url;
-//       }
-// }
+      //       if (req.files && req.files.path) {
+      //           updateFields.profilePicture = req.file.path; // fallback
+      //       if (req.file.path.startsWith('http')) {
+      //         updateFields.profilePicture = req.file.path; // cloudinary gives full path
+      //       }
+      //       if (req.file.secure_url) {
+      //       updateFields.profilePicture = req.file.secure_url;
+      //       }
+      // }
       const profilePicture = req.files?.profilePicture?.[0];
       if (profilePicture) {
         updateFields.profilePicture = profilePicture.secure_url || profilePicture.path;
@@ -545,17 +545,17 @@ export const updateUserProfile = async (req, res) => {
 export const getAllSeniors = async (req, res) => {
   try {
     const seniors = await Senior.find().populate('name', 'name email'); // Populate 'name' from User model
-//     const formattedSeniors = seniors.map(senior => ({
-//   ...senior.toObject(),
-//   name: senior.name.name // flatten
-// }));
- const formattedSeniors = seniors
-  .filter(s => s.name) //  Filter out seniors whose user reference is broken
-  .map(senior => ({
-    ...senior.toObject(),
-    name: senior.name.name,
-    email: senior.name.email
-  }));
+    //     const formattedSeniors = seniors.map(senior => ({
+    //   ...senior.toObject(),
+    //   name: senior.name.name // flatten
+    // }));
+    const formattedSeniors = seniors
+      .filter(s => s.name) //  Filter out seniors whose user reference is broken
+      .map(senior => ({
+        ...senior.toObject(),
+        name: senior.name.name,
+        email: senior.name.email
+      }));
 
     res.status(200).json(formattedSeniors);
   } catch (error) {
@@ -584,7 +584,7 @@ export const getSeniorById = async (req, res) => {
   }
 };
 
-export const getSeniorByCollegeName= async (req,res)=>{
+export const getSeniorByCollegeName = async (req, res) => {
   try {
     const { collegeName } = req.query;
 
@@ -593,8 +593,18 @@ export const getSeniorByCollegeName= async (req,res)=>{
     }
 
     // Case-insensitive search using RegExp
+
+    function escapeRegex(text) {
+      return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    const escaped = escapeRegex(collegeName);
+
     const matchingSeniors = await Senior.find({
-      collegeName: { $regex: collegeName, $options: "i" },
+      collegeName: {
+        $regex: "^" + escaped,
+        $options: "i"
+      }
     }).populate("name", "name profilePicture");
 
     res.json(matchingSeniors);

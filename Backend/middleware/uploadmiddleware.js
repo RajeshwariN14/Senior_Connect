@@ -57,7 +57,7 @@ const storage = new CloudinaryStorage({
     } else if (file.fieldname === 'idCard') {
       folderName = 'SeniorConnect/IDCards';
     }
-    if(file.fieldname === 'jeeScoreCard' || file.fieldname === 'cetScoreCard') {
+    else if(file.fieldname === 'jeeScoreCard' || file.fieldname === 'cetScoreCard') {
       folderName = 'SeniorConnect/ScoreCards';
     }
 
