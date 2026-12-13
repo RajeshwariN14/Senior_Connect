@@ -13,7 +13,7 @@
 //   }
 // });
 
-// // File filter (accept only image and PDF)
+// File filter (accept only image )
 // function fileFilter(req, file, cb) {
 //   const allowedTypes = ['.jpg', '.jpeg', '.png'];
 //   const ext = path.extname(file.originalname).toLowerCase();

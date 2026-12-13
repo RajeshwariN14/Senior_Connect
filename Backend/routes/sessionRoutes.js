@@ -133,46 +133,25 @@ router.post('/confirm/:id', authenticate, async (req, res) => {
 
     console.log("Session updated in DB");
 
-    // await sendEmail(
-    //   session.student.email,
-    //   "Your Session is Confirmed",
-    //   `<h2>Your session is confirmed</h2>
-    //    <p>Date: ${startTime.toLocaleString('en-IN')}</p>
-    //    <p>Meet Link: <a href="${meetLink}">${meetLink}</a></p>`
-    // );
-
-    await Promise.all([
-      sendEmail(
+    let emailAccepted = true;
+    try {
+      await sendEmail(
         session.student.email,
         "Your Session is Confirmed",
-        `
-        <h2>Your mentorship session has been confirmed.</h2>
-        <p><strong>Date:</strong> ${startTime.toLocaleString("en-IN")}</p>
-        <p><strong>Google Meet:</strong>
-          <a href="${meetLink}">${meetLink}</a>
-        </p>
-        `
-      ),
-
-      sendEmail(
-        session.senior.name.email,
-        "Mentorship Session Confirmed",
-        `
-        <h2>You have confirmed a mentorship session.</h2>
-        <p><strong>Student:</strong> ${session.student.name}</p>
-        <p><strong>Date:</strong> ${startTime.toLocaleString("en-IN")}</p>
-        <p><strong>Google Meet:</strong>
-          <a href="${meetLink}">${meetLink}</a>
-        </p>
-        `
-      )
-    ]);
-
-    console.log(" Email sent to successfully");
+        `<h2>Your session is confirmed</h2>
+         <p>Date: ${startTime.toLocaleString('en-IN')}</p>
+         <p>Meet Link: <a href="${meetLink}">${meetLink}</a></p>`
+      );
+      console.log("Confirmation email accepted by Brevo");
+    } catch (emailError) {
+      emailAccepted = false;
+      console.error("Session was confirmed, but notification email failed:", emailError.message);
+    }
 
     res.json(200)({
       message: "Session confirmed successfully",
-      meetLink: meetLink
+      meetLink: meetLink,
+      emailAccepted
     });
 
   } catch (error) {

@@ -203,10 +203,12 @@ router.post(
       const seniorEmail = seniorDoc.name.email;
       const studentUser = await User.findById(studentId);
 
-      await sendEmail(
-        seniorEmail,
-        " New Session request from SeniorConnect",
-        `
+      let emailAccepted = true;
+      try {
+        await sendEmail(
+          seniorEmail,
+          " New Session request from SeniorConnect",
+          `
         <h3>Hello ${seniorDoc.name.name},</h3>
         <p>${studentUser.name} has requested you for a mentoring session.</p>
         <p> Following are the students Exam Percentiles:</p>
@@ -227,11 +229,15 @@ router.post(
         <P>We hope you can help him out in best way possible!</P>
         <p>Thank you for being a mentor!</p>
         <p>Regards,<br>Team SeniorConnect </p>
-      `,
-        attachments
-      );
+          `,
+          attachments
+        );
+      } catch (emailError) {
+        emailAccepted = false;
+        console.error("Session request was saved, but notification email failed:", emailError.message);
+      }
 
-      return res.json({ msg: "Request submitted", request });
+      return res.json({ msg: "Request submitted", request, emailAccepted });
     } catch (err) {
       console.error(err);
       res.status(500).json({ msg: "Server error" });

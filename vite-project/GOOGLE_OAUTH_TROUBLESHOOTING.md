@@ -24,9 +24,9 @@
 
 Add these origins to your OAuth client:
 ```
-http://localhost:5173
-http://localhost:3000
-http://localhost:4173
+https://senior-connect-backend.onrender.com5173
+https://senior-connect-backend.onrender.com
+https://senior-connect-backend.onrender.com4173
 https://your-production-domain.com
 ```
 
@@ -34,18 +34,18 @@ https://your-production-domain.com
 
 Add these redirect URIs:
 ```
-http://localhost:5173
-http://localhost:5173/
-http://localhost:3000
-http://localhost:3000/
+https://senior-connect-backend.onrender.com5173
+https://senior-connect-backend.onrender.com5173/
+https://senior-connect-backend.onrender.com
+https://senior-connect-backend.onrender.com/
 https://your-production-domain.com
 ```
 
 ### 2. Development vs Production
 
 **For Development:**
-- Use `http://localhost:5173` (Vite default)
-- Use `http://localhost:3000` (if using different port)
+- Use `https://senior-connect-backend.onrender.com5173` (Vite default)
+- Use `https://senior-connect-backend.onrender.com` (if using different port)
 
 **For Production:**
 - Use your actual domain (e.g., `https://seniorconnect.com`)
